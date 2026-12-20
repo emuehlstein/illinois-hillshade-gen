@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ilhmp"
-version = "0.1.4"
+version = "0.1.5"
 description = "Download Illinois ILHMP elevation data and generate styled hillshade tiles"
 readme = "README.md"
 license = {text = "MIT"}
@@ -16,7 +16,11 @@ dependencies = [
     "typer>=0.9.0",
     "rich>=13.0.0",
     "requests>=2.28.0",
-    "numpy>=1.24.0",
+    # Upper bound is required: ilhmp drives the system GDAL Python bindings
+    # (python3-gdal), which are compiled against numpy 1.x. Installing numpy 2.x
+    # alongside them raises "A module that was compiled using NumPy 1.x cannot be
+    # run in NumPy 2.x" and crashes the osgeo import. See issue #17.
+    "numpy>=1.24.0,<2",
 ]
 
 [project.optional-dependencies]
